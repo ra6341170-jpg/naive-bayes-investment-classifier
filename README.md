@@ -1,6 +1,6 @@
 # Klasifikasi Investasi dengan Naïve Bayes
 
-Aplikasi Streamlit untuk memprediksi keputusan investasi nasabah menggunakan
+Aplikasi Streamlit untuk mengklasifikasikan keputusan investasi nasabah menggunakan
 algoritma Naïve Bayes. Aplikasi menampilkan dataset, rekap probabilitas,
 hasil klasifikasi, dan evaluasi model.
 
@@ -13,8 +13,8 @@ Coba aplikasi yang sudah dipublikasikan di Streamlit Community Cloud:
 
 - Menampilkan data training dan distribusi kelas.
 - Menghitung prior kelas dan probabilitas kondisional setiap fitur.
-- Memprediksi keputusan investasi dari atribut nasabah yang dipilih.
-- Menampilkan probabilitas prediksi yang telah dinormalisasi serta detail
+- Mengklasifikasikan keputusan investasi dari atribut nasabah yang dipilih.
+- Menampilkan probabilitas hasil klasifikasi yang telah dinormalisasi serta detail
   perhitungannya.
 - Menampilkan akurasi dan confusion matrix berdasarkan data training.
 
@@ -54,6 +54,6 @@ tersebut di browser.
 ## Catatan perhitungan
 
 Probabilitas kondisional dihitung tanpa Laplace smoothing. Jika suatu
-likelihood bernilai nol, prediksi menggunakan nilai kecil untuk menghindari
+likelihood bernilai nol, klasifikasi menggunakan nilai kecil untuk menghindari
 `log(0)`. Evaluasi akurasi dan confusion matrix dihitung pada dataset training
 yang sama, bukan pada data uji terpisah.
