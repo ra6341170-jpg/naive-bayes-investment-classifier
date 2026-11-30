@@ -135,7 +135,7 @@ with tab_data:
         (col_a if i == 0 else col_b).metric(f"Investasi {cls}", f"{cnt} data", f"{pct:.1f}%")
 
 # ═════════════════════════════════════════════════════════════════════════════
-# TAB 2 — REKAP PELUANG (mengikuti alur slide dosen)
+# TAB 2 — REKAP PELUANG
 # ═════════════════════════════════════════════════════════════════════════════
 with tab_rekap:
     st.subheader("Prior Kelas P(C)")
