@@ -91,7 +91,7 @@ def compute_evaluation():
 # ── Sidebar ──────────────────────────────────────────────────────────────────
 with st.sidebar:
     st.markdown("### Data Uji")
-    st.markdown("Masukkan atribut nasabah untuk diprediksi.")
+    st.markdown("Masukkan atribut nasabah untuk diklasifikasikan.")
     st.divider()
     umur        = st.selectbox("Umur",             sorted(df["Umur"].unique()))
     status      = st.selectbox("Status",           sorted(df["Status"].unique()))
@@ -237,7 +237,7 @@ with tab_klasifikasi:
             col.metric(
                 f"Investasi {cls}",
                 f"{probabilities[cls]*100:.2f}%",
-                delta="Prediksi" if cls == prediction else None,
+                delta="Probabilitas Tertinggi" if cls == prediction else None,
             )
         for cls in classes:
             st.progress(probabilities[cls], text=f"Investasi {cls}: {probabilities[cls]*100:.2f}%")
@@ -258,17 +258,17 @@ with tab_evaluasi:
             st.metric("Akurasi", f"{overall_acc*100:.2f}%")
     with k2:
         with st.container(border=True):
-            st.metric("Prediksi Benar", f"{total_tp} data")
+            st.metric("Klasifikasi Benar", f"{total_tp} data")
     with k3:
         with st.container(border=True):
             st.metric("Total Data", f"{n_rows} data")
 
     # Confusion Matrix
     st.subheader("Confusion Matrix")
-    st.caption("Baris = kelas aktual · Kolom = kelas prediksi · Diagonal = prediksi benar")
+    st.caption("Baris = kelas aktual · Kolom = kelas klasifikasi · Diagonal = klasifikasi benar")
 
     cm_df = pd.DataFrame(cm).T.reindex(index=classes, columns=classes).fillna(0).astype(int)
-    cm_df.index.name = "Aktual \\ Prediksi"
+    cm_df.index.name = "Aktual \\ Klasifikasi"
 
     styled_cm = cm_df.style.apply(
         lambda col: [
@@ -284,8 +284,8 @@ with tab_evaluasi:
         st.dataframe(styled_cm, use_container_width=True)
     with col_leg:
         st.markdown("**Keterangan:**")
-        st.markdown("Prediksi benar (diagonal)")
-        st.markdown("Prediksi salah (off-diagonal)")
+        st.markdown("Klasifikasi benar (diagonal)")
+        st.markdown("Klasifikasi salah (off-diagonal)")
         st.divider()
         for cls in classes:
             tp_v      = cm[cls][cls]
